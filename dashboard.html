@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manage your pets, vaccination records, vet visits and reminders in the PetCare owner dashboard.">
+  <title>Dashboard | PetCare</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="dashboard.js" defer></script>
+</head>
+<body class="dashboard">
+  <a class="skip-link" href="#dashboard-main">Skip to content</a>
+  <div class="dashboard-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <a class="brand" href="index.html" aria-label="PetCare home">
+          <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#paw"></use></svg></span>
+          <span>PetCare<span class="brand-dot">.</span></span>
+        </a>
+        <button type="button" class="icon-button menu-toggle" id="owner-menu" aria-label="Open dashboard navigation" aria-controls="owner-nav" aria-expanded="false">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"></use></svg>
+        </button>
+      </div>
+      <nav class="owner-nav" id="owner-nav" aria-label="Dashboard navigation">
+        <p class="nav-label">WORKSPACE</p>
+        <a href="#overview" aria-current="page"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#grid"></use></svg> Overview</a>
+        <a href="#pets"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#paw"></use></svg> My Pets</a>
+        <a href="#vaccinations"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#syringe"></use></svg> Vaccinations</a>
+        <a href="#appointments"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calendar"></use></svg> Vet Appointments</a>
+        <a href="#services"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#heart"></use></svg> Pet Care Services</a>
+        <a href="#reminders"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bell"></use></svg> Reminders</a>
+        <a class="mobile-home" href="index.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#back"></use></svg> Back to homepage</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="owner-identity"><span class="owner-avatar" aria-hidden="true">PO</span><div><strong>Pet owner</strong><span>Demo workspace</span></div></div>
+        <a href="index.html" class="back-home"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#back"></use></svg> Back to homepage</a>
+      </div>
+    </aside>
+
+    <div class="dashboard-content">
+      <header class="dashboard-topbar">
+        <div class="breadcrumb"><span>Workspace</span><span aria-hidden="true">/</span><strong id="breadcrumb-name">Overview</strong></div>
+        <span class="demo-badge"><span></span> Demo mode</span>
+      </header>
+
+      <main class="workspace" id="dashboard-main" tabindex="-1">
+        <noscript><p class="storage-note">Turn on JavaScript to use the PetCare dashboard.</p></noscript>
+        <p class="storage-note" id="storage-note" role="status" hidden>Browser storage is unavailable. Changes will last only until you refresh or leave this page.</p>
+
+        <section class="panel" id="overview" aria-labelledby="overview-title">
+          <header class="welcome-card">
+            <div>
+              <p class="eyebrow dashboard-eyebrow" id="today-label">YOUR PET CARE DASHBOARD</p>
+              <h1 id="overview-title" tabindex="-1">Welcome back!</h1>
+              <p>Here’s what’s happening with your pets.</p>
+            </div>
+            <svg class="welcome-paw" aria-hidden="true"><use href="assets/icons.svg#paw"></use></svg>
+            <button type="button" class="button button-primary" data-open="pet"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg> Add Pet</button>
+          </header>
+
+          <div class="stats-grid" aria-label="Pet care summary">
+            <a class="stat-card" href="#pets">
+              <span class="stat-icon sage"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#paw"></use></svg></span>
+              <span><strong id="pet-count">0</strong><span>Registered pets</span></span>
+            </a>
+            <a class="stat-card" href="#vaccinations">
+              <span class="stat-icon peach"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#syringe"></use></svg></span>
+              <span><strong id="vaccine-count">0</strong><span>Upcoming vaccinations</span></span>
+            </a>
+            <a class="stat-card" href="#appointments">
+              <span class="stat-icon sage"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calendar"></use></svg></span>
+              <span><strong id="appointment-count">0</strong><span>Upcoming vet visits</span></span>
+            </a>
+            <a class="stat-card" href="#reminders">
+              <span class="stat-icon peach"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bell"></use></svg></span>
+              <span><strong id="reminder-count">0</strong><span>Care reminders</span></span>
+            </a>
+          </div>
+
+          <div class="overview-grid">
+            <section class="overview-card" aria-labelledby="overview-pets-title">
+              <div class="section-row">
+                <div><h2 id="overview-pets-title">My Pets</h2><p>Meet your registered companions.</p></div>
+                <a class="text-link" href="#pets">View all <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></a>
+              </div>
+              <div class="pet-grid preview-pets" id="preview-pets"></div>
+            </section>
+            <section class="overview-card" aria-labelledby="overview-reminders-title">
+              <div class="section-row">
+                <div><h2 id="overview-reminders-title">Upcoming care</h2><p>Your next dates, at a glance.</p></div>
+                <a class="text-link" href="#reminders">View all <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></a>
+              </div>
+              <div id="preview-reminders"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="panel" id="pets" aria-labelledby="pets-title" hidden>
+          <header class="page-heading">
+            <div><p class="eyebrow dashboard-eyebrow">YOUR COMPANIONS</p><h1 id="pets-title" tabindex="-1">My Pets</h1><p>Add or update a profile for each pet.</p></div>
+            <button type="button" class="button button-primary" data-open="pet"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg> Add Pet</button>
+          </header>
+          <div class="pet-grid" id="pet-list"></div>
+        </section>
+
+        <section class="panel" id="vaccinations" aria-labelledby="vaccinations-title" hidden>
+          <header class="page-heading">
+            <div><p class="eyebrow dashboard-eyebrow">HEALTH RECORDS</p><h1 id="vaccinations-title" tabindex="-1">Vaccination Tracker</h1><p>See previous vaccinations and when the next doses are due.</p></div>
+            <button type="button" class="button button-primary" data-open="vaccine"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg> Add Vaccination</button>
+          </header>
+          <div class="record-list" id="vaccine-list"></div>
+        </section>
+
+        <section class="panel" id="appointments" aria-labelledby="appointments-title" hidden>
+          <header class="page-heading">
+            <div><p class="eyebrow dashboard-eyebrow">VETERINARY CARE</p><h1 id="appointments-title" tabindex="-1">Vet Appointments</h1><p>Keep track of the visits you’ve arranged with your vet.</p></div>
+            <button type="button" class="button button-primary" data-open="appointment"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg> Add Appointment</button>
+          </header>
+          <h2 class="list-title">Upcoming visits</h2>
+          <div class="record-list" id="upcoming-appointments"></div>
+          <h2 class="list-title past-title">Past visits</h2>
+          <div class="record-list" id="past-appointments"></div>
+        </section>
+
+        <section class="panel" id="services" aria-labelledby="services-title" hidden>
+          <header class="page-heading">
+            <div><p class="eyebrow dashboard-eyebrow">EVERYDAY HELP</p><h1 id="services-title" tabindex="-1">Pet Care Services</h1><p>Explore sample options for walks and at-home care.</p></div>
+          </header>
+          <div class="service-grid">
+            <article class="service-card">
+              <span class="stat-icon sage"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#walk"></use></svg></span>
+              <h2>Pet Walker</h2>
+              <p>Plan a short walk or some extra outdoor time for days when you’re busy.</p>
+              <button type="button" class="button button-outline" data-service="walker">View sample contact <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></button>
+            </article>
+            <article class="service-card">
+              <span class="stat-icon peach"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#home"></use></svg></span>
+              <h2>Pet Sitter</h2>
+              <p>Plan company, meals and check-ins for your pet while you’re away.</p>
+              <button type="button" class="button button-outline" data-service="sitter">View sample contact <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></button>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel" id="reminders" aria-labelledby="reminders-title" hidden>
+          <header class="page-heading">
+            <div><p class="eyebrow dashboard-eyebrow">PLAN AHEAD</p><h1 id="reminders-title" tabindex="-1">Reminders</h1><p>Upcoming vaccinations and vet visits, in date order.</p></div>
+          </header>
+          <div class="record-list" id="reminder-list"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <template id="pet-template">
+    <article class="pet-card">
+      <div class="pet-image">
+        <svg class="icon pet-placeholder" aria-hidden="true"><use href="assets/icons.svg#paw"></use></svg>
+        <img alt="" width="480" height="360">
+        <span class="pet-type"></span>
+      </div>
+      <div class="pet-details">
+        <h3 class="pet-name"></h3>
+        <p class="pet-breed"></p>
+        <p class="pet-meta"></p>
+        <div class="pet-actions">
+          <button type="button" class="button button-small button-outline edit-pet"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#edit"></use></svg> Edit</button>
+          <button type="button" class="icon-button delete-pet" title="Delete pet"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#trash"></use></svg></button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <dialog id="pet-dialog" aria-labelledby="pet-form-title">
+    <form class="dialog-body" id="pet-form">
+      <div class="dialog-heading"><h2 id="pet-form-title">Add pet</h2><button class="icon-button" type="button" data-close aria-label="Close form"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"></use></svg></button></div>
+      <p>Give your pet a profile of their own.</p>
+      <div class="form-grid">
+        <label>Pet name <input name="petName" type="text" maxlength="40" required autofocus placeholder="e.g. Milo"></label>
+        <label>Pet type <select name="petType" required><option value="">Choose a type</option><option>Dog</option><option>Cat</option><option>Rabbit</option><option>Bird</option><option>Other</option></select></label>
+        <label>Breed <input name="breed" type="text" maxlength="60" required placeholder="e.g. Golden Retriever"></label>
+        <label>Age (years) <input name="age" type="number" min="0" max="250" step="1" required placeholder="Use 0 if under 1"></label>
+        <label>Gender <select name="gender" required><option value="">Choose an option</option><option>Female</option><option>Male</option><option>Unknown</option></select></label>
+        <label class="form-wide">Pet photo <span class="optional">(optional)</span><input name="photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-hint"><small id="photo-hint">JPG, PNG or WebP, up to 500 KB. Leave blank to keep an existing photo.</small></label>
+      </div>
+      <p class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button type="button" class="button button-outline" data-close>Cancel</button><button type="submit" class="button button-primary">Save Pet</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="vaccine-dialog" aria-labelledby="vaccine-form-title">
+    <form class="dialog-body" id="vaccine-form">
+      <div class="dialog-heading"><h2 id="vaccine-form-title">Add vaccination</h2><button class="icon-button" type="button" data-close aria-label="Close form"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"></use></svg></button></div>
+      <p>Record a dose already given and its next due date.</p>
+      <div class="form-grid">
+        <label>Vaccine name <input name="vaccineName" type="text" maxlength="60" required autofocus placeholder="e.g. Annual booster"></label>
+        <label>Pet name <select name="petId" required></select></label>
+        <label>Vaccination date <input name="given" type="date" required></label>
+        <label>Next vaccination date <input name="due" type="date" max="9999-12-31" required></label>
+        <label class="form-wide">Notes <span class="optional">(optional)</span><textarea name="notes" maxlength="220" rows="3" placeholder="Add a detail to remember"></textarea></label>
+      </div>
+      <p class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button type="button" class="button button-outline" data-close>Cancel</button><button type="submit" class="button button-primary">Save Vaccination</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="appointment-dialog" aria-labelledby="appointment-form-title">
+    <form class="dialog-body" id="appointment-form">
+      <div class="dialog-heading"><h2 id="appointment-form-title">Add appointment</h2><button class="icon-button" type="button" data-close aria-label="Close form"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"></use></svg></button></div>
+      <p>Save the details of a visit you’ve arranged.</p>
+      <div class="form-grid">
+        <label>Pet name <select name="petId" required autofocus></select></label>
+        <label>Vet or clinic name <input name="clinic" type="text" maxlength="80" required placeholder="e.g. Greenfield Vets"></label>
+        <label>Appointment date <input name="date" type="date" max="9999-12-31" required></label>
+        <label>Appointment time <input name="time" type="time" required></label>
+        <label class="form-wide">Reason for appointment <textarea name="reason" maxlength="180" rows="3" required placeholder="e.g. Annual health check"></textarea></label>
+      </div>
+      <p class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button type="button" class="button button-outline" data-close>Cancel</button><button type="submit" class="button button-primary">Save Appointment</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-description">
+    <form class="dialog-body" id="delete-form">
+      <div class="dialog-heading"><h2 id="delete-title">Delete this item?</h2><button class="icon-button" type="button" data-close aria-label="Close confirmation"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"></use></svg></button></div>
+      <p id="delete-description"></p>
+      <p class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button type="button" class="button button-outline" data-close autofocus>Cancel</button><button type="submit" class="button button-danger">Delete</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="service-dialog" aria-labelledby="service-title" aria-describedby="service-description">
+    <div class="dialog-body">
+      <div class="dialog-heading"><h2 id="service-title">Sample service contact</h2><button class="icon-button" type="button" data-close aria-label="Close sample contact"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"></use></svg></button></div>
+      <p id="service-description">This is a sample listing. No booking will be made.</p>
+      <p class="sample-contact" id="service-contact"></p>
+      <div class="dialog-actions"><button type="button" class="button button-primary" data-close autofocus>Done</button></div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>

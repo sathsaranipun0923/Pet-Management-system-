@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <symbol id="paw" viewBox="0 0 24 24">
+    <ellipse cx="4.7" cy="10.2" rx="2" ry="2.6" transform="rotate(-24 4.7 10.2)"/>
+    <ellipse cx="9.1" cy="5.8" rx="2" ry="2.7" transform="rotate(-12 9.1 5.8)"/>
+    <ellipse cx="14.9" cy="5.8" rx="2" ry="2.7" transform="rotate(12 14.9 5.8)"/>
+    <ellipse cx="19.3" cy="10.2" rx="2" ry="2.6" transform="rotate(24 19.3 10.2)"/>
+    <path d="M6.3 17.8c0-2.1 3.2-5.6 5.7-5.6s5.7 3.5 5.7 5.6c0 1.5-1.2 2.5-2.6 2.5-1.2 0-2.1-.7-3.1-.7s-1.9.7-3.1.7c-1.4 0-2.6-1-2.6-2.5Z"/>
+  </symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="M12 20H4v-4L16.5 3.5a1.4 1.4 0 0 1 2 0l2 2a1.4 1.4 0 0 1 0 2L12 16m2-10 4 4M4 16l4 4"/></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m3 0-.7 13H6.7L6 7m4 4v5m4-5v5"/></symbol>
+  <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/></symbol>
+  <symbol id="syringe" viewBox="0 0 24 24"><path d="m18 2 4 4m-2-2-4 4m-3-3 6 6m-2-2-8 8H6l-1-1v-3l8-8m-4 6 2 2m-4 0 2 2m-4 2-3 3"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M20.4 5.6a4.7 4.7 0 0 0-6.7 0L12 7.3l-1.7-1.7a4.7 4.7 0 0 0-6.7 6.7l1.6 1.7 6.8 6 6.8-6 1.6-1.7a4.7 4.7 0 0 0 0-6.7Z"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Zm6 11v-7h6v7"/></symbol>
+  <symbol id="walk" viewBox="0 0 24 24"><circle cx="13.4" cy="4.5" r="2"/><path d="m5 13 3.5-3.5 3-1 2.5 1 2 3 3 1m-7.5-5L10 15l4 2.5V22m-4-7-4 7"/></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+</svg>
